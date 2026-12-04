@@ -9,7 +9,7 @@ test('My First Stack Created', () => {
 
     template.hasResourceProperties('AWS::Lambda::Function', {
         FunctionName: 'first-cdk-lambda',
-        Runtime: 'nodejs26.x',
+        Runtime: 'nodejs22.x',
         Handler: 'index.handler',
         MemorySize: 128,
     });
