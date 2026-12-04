@@ -9,6 +9,7 @@ jobs:
   build:
     name: Build and Test AWS CDK Typescript Stack
     runs-on: ubuntu-latest
+    environment: test
     steps:
       - name: Initiated By User
         run: echo $GITHUB_ACTOR
@@ -18,19 +19,6 @@ jobs:
 
       - name: Install Node
         uses: actions/setup-node@v7
-
-      - name: Debug - Check if secrets are available
-        run: |
-          if [ -z "${{ secrets.AWS_ACCESS_KEY_ID }}" ]; then
-            echo "AWS_ACCESS_KEY_ID is empty or not set"
-          else
-            echo "AWS_ACCESS_KEY_ID is set (length: ${#AWS_ACCESS_KEY_ID})"
-          fi
-          if [ -z "${{ secrets.AWS_SECRET_ACCESS_KEY }}" ]; then
-            echo "AWS_SECRET_ACCESS_KEY is empty or not set"
-          else
-            echo "AWS_SECRET_ACCESS_KEY is set (length: ${#AWS_SECRET_ACCESS_KEY})"
-          fi
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4

@@ -11,6 +11,7 @@ jobs:
     if: github.event.pull_request.merged == true
     name: Deploy AWS CDK Typescript Stack
     runs-on: ubuntu-latest
+    environment: test
     steps:
       - name: Initiated By User
         run: echo $GITHUB_ACTOR
